@@ -1,10 +1,11 @@
 #!/bin/sh
 set -eu
 
-required="README.md Makefile resources/Kiru.png resources/Kiru-about.rgba resources/Kiru-32.icon resources/Kiru-16.icon resources/Kiru.rdef src/KiruApp.cpp src/KiruWindow.cpp src/AboutWindow.cpp src/VideoPlayer.cpp src/VideoCutter.cpp"
+required="README.md LICENSE Makefile build-hpkg.sh resources/Kiru.png resources/Kiru-about.rgba resources/Kiru-32.icon resources/Kiru-16.icon resources/Kiru.rdef src/KiruApp.cpp src/KiruWindow.cpp src/AboutWindow.cpp src/VideoPlayer.cpp src/VideoCutter.cpp"
 for file in $required; do
 	test -s "$file"
 done
+test -x build-hpkg.sh
 
 test "$(wc -c < resources/Kiru-about.rgba)" -eq 16384
 test "$(wc -c < resources/Kiru-32.icon)" -eq 1024
@@ -50,7 +51,7 @@ rg -Fq 'minor = 9,' resources/Kiru.rdef
 rg -Fq 'long_info = "Kiru v0.19' resources/Kiru.rdef
 rg -Fq '"Version v0.19"' src/AboutWindow.cpp
 rg -Fq 'img.shields.io/badge/version-v0.19' README.md
-rg -Fq 'Updated: 14 October 2026' src/AboutWindow.cpp
+rg -Fq 'Updated: 14th October 2026' src/AboutWindow.cpp
 rg -q 'BEOS:L:STD_ICON' resources/Kiru.rdef
 rg -q 'BEOS:M:STD_ICON' resources/Kiru.rdef
 rg -q 'KIRU:ABOUT_ICON' resources/Kiru.rdef
@@ -58,6 +59,13 @@ rg -Fq 'import "Kiru-about.rgba"' resources/Kiru.rdef
 rg -Fq 'import "Kiru-32.icon"' resources/Kiru.rdef
 rg -Fq 'import "Kiru-16.icon"' resources/Kiru.rdef
 rg -Fq 'mimeset -f /boot/home/config/non-packaged/apps/$(NAME)' Makefile
+rg -Fq './build-hpkg.sh' Makefile
+rg -Fq 'packageVersion="0.19"' build-hpkg.sh
+rg -Fq 'make check' build-hpkg.sh
+rg -Fq 'cmd:ffmpeg' build-hpkg.sh
+rg -Fq 'data/deskbar/menu/Applications' build-hpkg.sh
+rg -Fq 'package create -C "$packageRoot" "$packagePath"' build-hpkg.sh
+rg -Fq 'dist/kiru-0.19-1-<architecture>.hpkg' README.md
 rg -q 'B_NOT_RESIZABLE' src/AboutWindow.cpp
 if rg -q 'resource vector_icon|BIconUtils::GetVectorIcon' resources/Kiru.rdef src/AboutWindow.cpp; then
 	echo "Invalid HVIF runtime path found" >&2
@@ -69,7 +77,7 @@ rg -Fq 'luminance < 128' src/AboutWindow.cpp
 rg -Fq 'B_LARGE_ICON_TYPE, 101' src/AboutWindow.cpp
 rg -Fq 'B_TRANSPARENT_MAGIC_CMAP8' src/AboutWindow.cpp
 rg -q 'Designed by Sikosis' src/AboutWindow.cpp
-rg -q 'Creation Date: 4 October 2026' src/AboutWindow.cpp
+rg -q 'Creation Date: 4th October 2026' src/AboutWindow.cpp
 
 if rg -n '^\s*// TODO|^\s*// FIXME' src; then
 	echo "Unresolved TODO or FIXME found" >&2

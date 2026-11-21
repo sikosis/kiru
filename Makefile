@@ -8,7 +8,7 @@ RSRC := $(RDEF:.rdef=.rsrc)
 CXXFLAGS := -std=c++17 -Wall -Wextra -Werror -Wno-multichar -Isrc
 LIBS := -lbe -lmedia -ltracker
 
-.PHONY: all clean install check
+.PHONY: all clean install package check
 
 all: $(NAME)
 
@@ -27,6 +27,9 @@ install: $(NAME)
 	mkdir -p /boot/home/config/non-packaged/apps
 	cp $(NAME) /boot/home/config/non-packaged/apps/$(NAME)
 	mimeset -f /boot/home/config/non-packaged/apps/$(NAME)
+
+package:
+	./build-hpkg.sh
 
 check:
 	sh tests/smoke.sh

@@ -48,6 +48,7 @@ found in the About dialog.
 - Haiku with the Media Kit development headers
 - `ffmpeg` in `PATH` (available from HaikuDepot)
 - `make`, `rc`, and `xres`
+- The Haiku `package` command when creating an HPKG
 
 At startup, Kiru checks whether `ffmpeg` is available in `PATH`. If it is
 missing, Kiru can open Terminal and run `pkgman install ffmpeg` after receiving
@@ -70,6 +71,23 @@ current user with:
 ```sh
 make install
 ```
+
+## Create an HPKG
+
+On Haiku, build a local installable package with:
+
+```sh
+make package
+```
+
+This builds Kiru and creates `dist/kiru-0.19-1-<architecture>.hpkg`. The package
+installs Kiru in the system Applications folder, adds it to Deskbar's
+Applications menu, and declares FFmpeg as a required package command. VLC
+remains optional.
+
+Pass a directory to `build-hpkg.sh` to place the package elsewhere. The
+`PACKAGE_REVISION` and `PACKAGE_ARCHITECTURE` environment variables can be used
+to override the default revision or detected architecture.
 
 ## Smoke checks
 
