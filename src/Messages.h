@@ -3,6 +3,10 @@
 
 #include <SupportDefs.h>
 
+#define KIRU_VERSION "0.19"
+
+constexpr const char* kAppTitle = "Kiru v" KIRU_VERSION;
+
 enum {
 	MSG_OPEN = 'open',
 	MSG_TICK = 'tick',

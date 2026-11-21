@@ -152,7 +152,7 @@ static bool FindVLC(entry_ref& reference) {
 }
 //---------------------------------------------------------------------------------------------------------------------------------//
 
-KiruWindow::KiruWindow() : BWindow(BRect(100, 100, 980, 680), "Kiru", B_TITLED_WINDOW, B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS), fInPoint(-1), fOutPoint(-1), fScrubPosition(0), fTickInterval(40000), fPlaying(false), fCutting(false), fScrubbing(false) {
+KiruWindow::KiruWindow() : BWindow(BRect(100, 100, 980, 680), kAppTitle, B_TITLED_WINDOW, B_AUTO_UPDATE_SIZE_LIMITS | B_ASYNCHRONOUS_CONTROLS), fInPoint(-1), fOutPoint(-1), fScrubPosition(0), fTickInterval(40000), fPlaying(false), fCutting(false), fScrubbing(false) {
 	fVideoView = new VideoView();
 	fTimeline = new BSlider("timeline", nullptr, new BMessage(MSG_SEEK), 0,
 		kTimelineResolution, B_HORIZONTAL);
@@ -173,7 +173,7 @@ KiruWindow::KiruWindow() : BWindow(BRect(100, 100, 980, 680), "Kiru", B_TITLED_W
 	BButton* inButton = new BButton("in", "Mark In  I", new BMessage(MSG_MARK_IN));
 	BButton* outButton = new BButton("out", "Mark Out  O", new BMessage(MSG_MARK_OUT));
 	BMenuBar* menuBar = new BMenuBar("menu bar");
-	BMenu* applicationMenu = new BMenu("Kiru");
+	BMenu* applicationMenu = new BMenu("Help");
 	applicationMenu->AddItem(new BMenuItem("About Kiru" B_UTF8_ELLIPSIS,
 		new BMessage(B_ABOUT_REQUESTED)));
 	applicationMenu->AddSeparatorItem();
