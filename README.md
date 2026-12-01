@@ -77,17 +77,19 @@ make install
 On Haiku, build a local installable package with:
 
 ```sh
-make package
+make hpkg
 ```
 
-This builds Kiru and creates `dist/kiru-0.19-1-<architecture>.hpkg`. The package
+`make package` remains an alias for `make hpkg`. This runs the smoke checks,
+builds Kiru and creates `dist/kiru-0.19-1-<architecture>.hpkg`. The package
 installs Kiru in the system Applications folder, adds it to Deskbar's
 Applications menu, and declares FFmpeg as a required package command. VLC
 remains optional.
 
-Pass a directory to `build-hpkg.sh` to place the package elsewhere. The
-`PACKAGE_REVISION` and `PACKAGE_ARCHITECTURE` environment variables can be used
-to override the default revision or detected architecture.
+Set `HPKG_OUTPUT_DIR` to place the package elsewhere. The `PACKAGE_REVISION`
+and `PACKAGE_ARCHITECTURE` variables can be used to override the default
+revision or detected architecture. Existing packages are never overwritten;
+increment `PACKAGE_REVISION` for a new build.
 
 ## Smoke checks
 

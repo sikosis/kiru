@@ -1,11 +1,11 @@
 #!/bin/sh
 set -eu
 
-required="README.md LICENSE Makefile build-hpkg.sh resources/Kiru.png resources/Kiru-about.rgba resources/Kiru-32.icon resources/Kiru-16.icon resources/Kiru.rdef src/KiruApp.cpp src/KiruWindow.cpp src/AboutWindow.cpp src/VideoPlayer.cpp src/VideoCutter.cpp"
+required="README.md LICENSE Makefile resources/Kiru.png resources/Kiru-about.rgba resources/Kiru-32.icon resources/Kiru-16.icon resources/Kiru.rdef src/KiruApp.cpp src/KiruWindow.cpp src/AboutWindow.cpp src/VideoPlayer.cpp src/VideoCutter.cpp"
 for file in $required; do
 	test -s "$file"
 done
-test -x build-hpkg.sh
+test ! -e build-hpkg.sh
 
 test "$(wc -c < resources/Kiru-about.rgba)" -eq 16384
 test "$(wc -c < resources/Kiru-32.icon)" -eq 1024
@@ -59,13 +59,21 @@ rg -Fq 'import "Kiru-about.rgba"' resources/Kiru.rdef
 rg -Fq 'import "Kiru-32.icon"' resources/Kiru.rdef
 rg -Fq 'import "Kiru-16.icon"' resources/Kiru.rdef
 rg -Fq 'mimeset -f /boot/home/config/non-packaged/apps/$(NAME)' Makefile
-rg -Fq './build-hpkg.sh' Makefile
-rg -Fq 'packageVersion="0.19"' build-hpkg.sh
-rg -Fq 'make check' build-hpkg.sh
-rg -Fq 'cmd:ffmpeg' build-hpkg.sh
-rg -Fq 'data/deskbar/menu/Applications' build-hpkg.sh
-rg -Fq 'package create -C "$packageRoot" "$packagePath"' build-hpkg.sh
+rg -Fq 'PACKAGE_VERSION := 0.19' Makefile
+rg -Fq 'HPKG_OUTPUT_DIR ?= $(CURDIR)/dist' Makefile
+rg -Fq 'hpkg:' Makefile
+rg -Fq '$(MAKE) check' Makefile
+rg -Fq 'cmd:ffmpeg' Makefile
+rg -Fq 'data/deskbar/menu/Applications' Makefile
+rg -Fq 'package create -C "$$packageRoot" "$$packagePath"' Makefile
+rg -Fq 'package: hpkg' Makefile
+rg -Fq 'make hpkg' README.md
+rg -Fq 'HPKG_OUTPUT_DIR' README.md
 rg -Fq 'dist/kiru-0.19-1-<architecture>.hpkg' README.md
+if rg -Fq 'build-hpkg.sh' README.md Makefile; then
+	echo "Stale build-hpkg.sh references found" >&2
+	exit 1
+fi
 rg -q 'B_NOT_RESIZABLE' src/AboutWindow.cpp
 if rg -q 'resource vector_icon|BIconUtils::GetVectorIcon' resources/Kiru.rdef src/AboutWindow.cpp; then
 	echo "Invalid HVIF runtime path found" >&2
